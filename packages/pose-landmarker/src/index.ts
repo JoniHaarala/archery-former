@@ -17,7 +17,8 @@ export const FLOATS_PER_LANDMARK = 7;
 
 let factory: PoseLandmarkerFactory | undefined;
 
-export function createPoseLandmarker(options: PoseLandmarkerOptions): Promise<PoseLandmarker> {
+/** Rejects, rather than throws, when the native module is missing. */
+export async function createPoseLandmarker(options: PoseLandmarkerOptions): Promise<PoseLandmarker> {
   factory ??= NitroModules.createHybridObject<PoseLandmarkerFactory>('PoseLandmarkerFactory');
   return factory.create(options);
 }

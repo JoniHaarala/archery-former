@@ -1,5 +1,7 @@
 package com.margelo.nitro.pose
 
+import androidx.annotation.Keep
+import com.facebook.proguard.annotations.DoNotStrip
 import com.google.mediapipe.tasks.core.BaseOptions
 import com.google.mediapipe.tasks.core.Delegate
 import com.google.mediapipe.tasks.vision.core.RunningMode
@@ -8,6 +10,9 @@ import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.Promise
 import android.util.Log
 
+/** Created from C++ by name, so R8 must not strip or rename it. */
+@Keep
+@DoNotStrip
 class HybridPoseLandmarkerFactory : HybridPoseLandmarkerFactorySpec() {
   override fun create(options: PoseLandmarkerOptions): Promise<HybridPoseLandmarkerSpec> =
     Promise.parallel {
