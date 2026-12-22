@@ -1,0 +1,317 @@
+{
+  "id": "squat-side",
+  "name": "Bodyweight Squat",
+  "sport": "Strength",
+  "cameraView": "side",
+  "calibration": {
+    "anchorLandmark": "RIGHT_ANKLE",
+    "scaleReferencePair": [
+      "RIGHT_KNEE",
+      "RIGHT_ANKLE"
+    ],
+    "minVisibilityScore": 0.5
+  },
+  "phases": [
+    {
+      "phaseId": "setup",
+      "label": "Stand",
+      "holdDurationMs": 400,
+      "constraints": [
+        {
+          "id": "knee_bend",
+          "metricType": "joint_angle",
+          "landmarks": [
+            "RIGHT_HIP",
+            "RIGHT_KNEE",
+            "RIGHT_ANKLE"
+          ],
+          "targetDegrees": 172,
+          "toleranceGreen": 10,
+          "toleranceAmber": 20,
+          "cueLow": "Stand up fully",
+          "cueHigh": "Soften your knees"
+        },
+        {
+          "id": "torso_lean",
+          "metricType": "segment_vertical_angle",
+          "landmarks": [
+            "RIGHT_HIP",
+            "RIGHT_SHOULDER"
+          ],
+          "targetDegrees": 2,
+          "toleranceGreen": 8,
+          "toleranceAmber": 16,
+          "cueLow": "Stop leaning back",
+          "cueHigh": "Lift your chest"
+        }
+      ],
+      "silhouettePose": {
+        "NOSE": {
+          "x": 0.469,
+          "y": 0.147
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.451,
+          "y": 0.261
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.477,
+          "y": 0.409
+        },
+        "RIGHT_WRIST": {
+          "x": 0.521,
+          "y": 0.542
+        },
+        "RIGHT_HIP": {
+          "x": 0.443,
+          "y": 0.511
+        },
+        "RIGHT_KNEE": {
+          "x": 0.461,
+          "y": 0.72
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.45,
+          "y": 0.93
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.54,
+          "y": 0.955
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.463,
+          "y": 0.261
+        },
+        "LEFT_ELBOW": {
+          "x": 0.489,
+          "y": 0.409
+        },
+        "LEFT_WRIST": {
+          "x": 0.533,
+          "y": 0.542
+        },
+        "LEFT_HIP": {
+          "x": 0.455,
+          "y": 0.511
+        },
+        "LEFT_KNEE": {
+          "x": 0.473,
+          "y": 0.72
+        },
+        "LEFT_ANKLE": {
+          "x": 0.462,
+          "y": 0.93
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.552,
+          "y": 0.955
+        }
+      }
+    },
+    {
+      "phaseId": "bottom",
+      "label": "Squat & Hold",
+      "holdDurationMs": 800,
+      "constraints": [
+        {
+          "id": "knee_bend",
+          "metricType": "joint_angle",
+          "landmarks": [
+            "RIGHT_HIP",
+            "RIGHT_KNEE",
+            "RIGHT_ANKLE"
+          ],
+          "targetDegrees": 80,
+          "toleranceGreen": 12,
+          "toleranceAmber": 30,
+          "cueLow": "Come up a little",
+          "cueHigh": "Sink deeper"
+        },
+        {
+          "id": "torso_lean",
+          "metricType": "segment_vertical_angle",
+          "landmarks": [
+            "RIGHT_HIP",
+            "RIGHT_SHOULDER"
+          ],
+          "targetDegrees": 32,
+          "toleranceGreen": 12,
+          "toleranceAmber": 22,
+          "cueLow": "Lean forward to stay balanced",
+          "cueHigh": "Lift your chest"
+        },
+        {
+          "id": "shin_angle",
+          "metricType": "segment_vertical_angle",
+          "landmarks": [
+            "RIGHT_ANKLE",
+            "RIGHT_KNEE"
+          ],
+          "targetDegrees": 28,
+          "toleranceGreen": 12,
+          "toleranceAmber": 22,
+          "cueLow": "Let your knees travel forward",
+          "cueHigh": "Sit back: knees are too far forward"
+        }
+      ],
+      "silhouettePose": {
+        "NOSE": {
+          "x": 0.558,
+          "y": 0.363
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.481,
+          "y": 0.468
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.631,
+          "y": 0.455
+        },
+        "RIGHT_WRIST": {
+          "x": 0.767,
+          "y": 0.423
+        },
+        "RIGHT_HIP": {
+          "x": 0.349,
+          "y": 0.68
+        },
+        "RIGHT_KNEE": {
+          "x": 0.549,
+          "y": 0.745
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.45,
+          "y": 0.93
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.54,
+          "y": 0.955
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.493,
+          "y": 0.468
+        },
+        "LEFT_ELBOW": {
+          "x": 0.643,
+          "y": 0.455
+        },
+        "LEFT_WRIST": {
+          "x": 0.779,
+          "y": 0.423
+        },
+        "LEFT_HIP": {
+          "x": 0.361,
+          "y": 0.68
+        },
+        "LEFT_KNEE": {
+          "x": 0.561,
+          "y": 0.745
+        },
+        "LEFT_ANKLE": {
+          "x": 0.462,
+          "y": 0.93
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.552,
+          "y": 0.955
+        }
+      }
+    },
+    {
+      "phaseId": "finish",
+      "label": "Drive Up",
+      "holdDurationMs": 400,
+      "constraints": [
+        {
+          "id": "knee_bend",
+          "metricType": "joint_angle",
+          "landmarks": [
+            "RIGHT_HIP",
+            "RIGHT_KNEE",
+            "RIGHT_ANKLE"
+          ],
+          "targetDegrees": 172,
+          "toleranceGreen": 10,
+          "toleranceAmber": 20,
+          "cueLow": "Stand up fully",
+          "cueHigh": "Soften your knees"
+        },
+        {
+          "id": "torso_lean",
+          "metricType": "segment_vertical_angle",
+          "landmarks": [
+            "RIGHT_HIP",
+            "RIGHT_SHOULDER"
+          ],
+          "targetDegrees": 2,
+          "toleranceGreen": 8,
+          "toleranceAmber": 16,
+          "cueLow": "Stop leaning back",
+          "cueHigh": "Lift your chest"
+        }
+      ],
+      "silhouettePose": {
+        "NOSE": {
+          "x": 0.469,
+          "y": 0.147
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.451,
+          "y": 0.261
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.477,
+          "y": 0.409
+        },
+        "RIGHT_WRIST": {
+          "x": 0.521,
+          "y": 0.542
+        },
+        "RIGHT_HIP": {
+          "x": 0.443,
+          "y": 0.511
+        },
+        "RIGHT_KNEE": {
+          "x": 0.461,
+          "y": 0.72
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.45,
+          "y": 0.93
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.54,
+          "y": 0.955
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.463,
+          "y": 0.261
+        },
+        "LEFT_ELBOW": {
+          "x": 0.489,
+          "y": 0.409
+        },
+        "LEFT_WRIST": {
+          "x": 0.533,
+          "y": 0.542
+        },
+        "LEFT_HIP": {
+          "x": 0.455,
+          "y": 0.511
+        },
+        "LEFT_KNEE": {
+          "x": 0.473,
+          "y": 0.72
+        },
+        "LEFT_ANKLE": {
+          "x": 0.462,
+          "y": 0.93
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.552,
+          "y": 0.955
+        }
+      }
+    }
+  ]
+}

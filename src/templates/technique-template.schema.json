@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TechniqueTemplate",
+  "type": "object",
+  "required": ["id", "name", "sport", "cameraView", "calibration", "phases"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "sport": { "type": "string" },
+    "cameraView": { "type": "string", "enum": ["front", "side", "three_quarter", "rear"] },
+    "calibration": {
+      "type": "object",
+      "required": ["anchorLandmark", "scaleReferencePair", "minVisibilityScore"],
+      "properties": {
+        "anchorLandmark": { "type": "string" },
+        "scaleReferencePair": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 },
+        "minVisibilityScore": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["phaseId", "label", "holdDurationMs", "constraints", "silhouettePose"],
+        "properties": {
+          "phaseId": { "type": "string" },
+          "label": { "type": "string" },
+          "holdDurationMs": { "type": "integer", "minimum": 0 },
+          "faultAfterMs": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional. How long a constraint must stay red, once the position was reached, before it triggers a fault. Default 600."
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "metricType", "landmarks", "targetDegrees", "toleranceGreen", "toleranceAmber", "cueLow", "cueHigh"],
+              "properties": {
+                "id": { "type": "string" },
+                "metricType": { "type": "string", "enum": ["joint_angle", "segment_horizon_angle", "segment_vertical_angle", "symmetry_delta"] },
+                "landmarks": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 3 },
+                "space": {
+                  "type": "string",
+                  "enum": ["2d", "3d"],
+                  "description": "Optional. Measure joint angles in the image (2d, default) or on 3D world landmarks."
+                },
+                "targetDegrees": { "type": "number" },
+                "toleranceGreen": { "type": "number" },
+                "toleranceAmber": { "type": "number" },
+                "cueLow": { "type": "string" },
+                "cueHigh": { "type": "string" }
+              }
+            }
+          },
+          "silhouettePose": {
+            "type": "object",
+            "description": "Normalized coordinates (0.0-1.0) relative to torso scale for rendering the AR ghost reference body",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["x", "y"],
+              "properties": {
+                "x": { "type": "number" },
+                "y": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

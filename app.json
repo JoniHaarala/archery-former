@@ -1,25 +1,49 @@
 {
   "expo": {
-    "name": "archery-former",
+    "name": "Archery Former",
     "slug": "archery-former",
+    "scheme": "archeryformer",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "requireFullScreen": true,
+      "bundleIdentifier": "com.archeryformer.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Archery Former analyses your posture live with the camera. Video never leaves your device.",
+        "NSMotionUsageDescription": "Motion data keeps the horizon level when the phone is tilted."
+      },
+      "userInterfaceStyle": "dark",
+      "deploymentTarget": "16.4"
     },
     "android": {
+      "package": "com.archeryformer.app",
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B1016",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 28
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }

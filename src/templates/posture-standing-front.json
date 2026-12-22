@@ -1,0 +1,151 @@
+{
+  "id": "posture-standing-front",
+  "name": "Standing Posture Check",
+  "sport": "Posture",
+  "cameraView": "front",
+  "calibration": {
+    "anchorLandmark": "MID_HIP",
+    "scaleReferencePair": [
+      "MID_SHOULDER",
+      "MID_HIP"
+    ],
+    "minVisibilityScore": 0.5
+  },
+  "phases": [
+    {
+      "phaseId": "stand",
+      "label": "Stand Tall",
+      "holdDurationMs": 5000,
+      "faultAfterMs": 1500,
+      "constraints": [
+        {
+          "id": "shoulder_line",
+          "metricType": "segment_horizon_angle",
+          "landmarks": [
+            "RIGHT_SHOULDER",
+            "LEFT_SHOULDER"
+          ],
+          "targetDegrees": 0,
+          "toleranceGreen": 2.5,
+          "toleranceAmber": 6,
+          "cueLow": "Lift your left shoulder",
+          "cueHigh": "Drop your left shoulder"
+        },
+        {
+          "id": "hip_line",
+          "metricType": "segment_horizon_angle",
+          "landmarks": [
+            "RIGHT_HIP",
+            "LEFT_HIP"
+          ],
+          "targetDegrees": 0,
+          "toleranceGreen": 2.5,
+          "toleranceAmber": 6,
+          "cueLow": "Shift weight: left hip is low",
+          "cueHigh": "Shift weight: left hip is high"
+        },
+        {
+          "id": "torso_upright",
+          "metricType": "segment_vertical_angle",
+          "landmarks": [
+            "MID_HIP",
+            "MID_SHOULDER"
+          ],
+          "targetDegrees": 0,
+          "toleranceGreen": 2.5,
+          "toleranceAmber": 6,
+          "cueLow": "Lean slightly to your left",
+          "cueHigh": "Lean slightly to your right"
+        },
+        {
+          "id": "head_centred",
+          "metricType": "segment_vertical_angle",
+          "landmarks": [
+            "MID_SHOULDER",
+            "NOSE"
+          ],
+          "targetDegrees": 0,
+          "toleranceGreen": 6,
+          "toleranceAmber": 14,
+          "cueLow": "Bring your head to your left",
+          "cueHigh": "Bring your head to your right"
+        },
+        {
+          "id": "knee_symmetry",
+          "metricType": "symmetry_delta",
+          "landmarks": [
+            "LEFT_KNEE",
+            "RIGHT_KNEE"
+          ],
+          "targetDegrees": 0,
+          "toleranceGreen": 5,
+          "toleranceAmber": 10,
+          "cueLow": "Straighten your left knee",
+          "cueHigh": "Straighten your right knee"
+        }
+      ],
+      "silhouettePose": {
+        "NOSE": {
+          "x": 0.5,
+          "y": 0.16
+        },
+        "LEFT_SHOULDER": {
+          "x": 0.585,
+          "y": 0.27
+        },
+        "LEFT_ELBOW": {
+          "x": 0.615,
+          "y": 0.43
+        },
+        "LEFT_WRIST": {
+          "x": 0.625,
+          "y": 0.575
+        },
+        "LEFT_HIP": {
+          "x": 0.55,
+          "y": 0.52
+        },
+        "LEFT_KNEE": {
+          "x": 0.553,
+          "y": 0.725
+        },
+        "LEFT_ANKLE": {
+          "x": 0.555,
+          "y": 0.93
+        },
+        "LEFT_FOOT_INDEX": {
+          "x": 0.575,
+          "y": 0.965
+        },
+        "RIGHT_SHOULDER": {
+          "x": 0.415,
+          "y": 0.27
+        },
+        "RIGHT_ELBOW": {
+          "x": 0.385,
+          "y": 0.43
+        },
+        "RIGHT_WRIST": {
+          "x": 0.375,
+          "y": 0.575
+        },
+        "RIGHT_HIP": {
+          "x": 0.45,
+          "y": 0.52
+        },
+        "RIGHT_KNEE": {
+          "x": 0.447,
+          "y": 0.725
+        },
+        "RIGHT_ANKLE": {
+          "x": 0.445,
+          "y": 0.93
+        },
+        "RIGHT_FOOT_INDEX": {
+          "x": 0.425,
+          "y": 0.965
+        }
+      }
+    }
+  ]
+}

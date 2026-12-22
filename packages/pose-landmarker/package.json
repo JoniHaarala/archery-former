@@ -1,0 +1,19 @@
+{
+  "name": "react-native-pose-landmarker",
+  "version": "1.0.0",
+  "description": "MediaPipe Pose Landmarker as a synchronous VisionCamera frame processor plugin (Nitro Module).",
+  "main": "src/index",
+  "types": "src/index",
+  "react-native": "src/index",
+  "source": "src/index",
+  "private": true,
+  "license": "MIT",
+  "author": "Archery Former",
+  "homepage": "https://github.com/google-ai-edge/mediapipe",
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*",
+    "react-native-nitro-modules": "*",
+    "react-native-vision-camera": "*"
+  }
+}

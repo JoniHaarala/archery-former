@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["pose"],
+  "ios": { "iosModuleName": "NitroPoseLandmarker" },
+  "android": { "androidNamespace": ["pose"], "androidCxxLibName": "NitroPoseLandmarker" },
+  "autolinking": {
+    "PoseLandmarkerFactory": {
+      "ios": { "language": "swift", "implementationClassName": "HybridPoseLandmarkerFactory" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridPoseLandmarkerFactory" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}
