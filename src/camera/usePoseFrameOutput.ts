@@ -67,9 +67,11 @@ export function usePoseFrameOutput(
   );
 
   return useFrameOutput({
-    // The model works on 256x256 crops, so small frames cost no accuracy. iOS has one
+    // The model works on 256x256 crops, so small frames cost no accuracy. On Android they must
+    // be 4:3 like CameraX's preview: with another shape the two streams are cropped separately,
+    // and if a camera doesn't center that crop, the skeleton lands beside the body. iOS has one
     // resolution for the whole session, so there it also has to look good on screen.
-    targetResolution: IS_ANDROID ? CommonResolutions.VGA_16_9 : CommonResolutions.HD_16_9,
+    targetResolution: IS_ANDROID ? CommonResolutions.VGA_4_3 : CommonResolutions.HD_16_9,
     pixelFormat: 'rgb',
     // Upright pixels keep orientation handling out of the model and the overlay math.
     enablePhysicalBufferRotation: true,
